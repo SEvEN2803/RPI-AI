@@ -1,0 +1,18 @@
+# Kernabhängigkeiten (Server + Web-UI)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+python-dotenv>=1.0
+requests>=2.31
+feedparser>=6.0
+gpiozero>=2.0
+
+# Google Kalender
+google-api-python-client>=2.100
+google-auth-oauthlib>=1.1
+
+# Google Keep (inoffiziell – Risiko siehe README)
+gkeepapi>=0.16
+
+# Offline-STT-Fallback
+vosk>=0.3.45

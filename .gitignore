@@ -1,0 +1,23 @@
+# Secrets & Zugangsdaten – NIEMALS ins Repo
+.env
+credentials/
+
+# Build-/Laufzeit-Artefakte
+build/
+venv/
+.venv/
+__pycache__/
+*.pyc
+models/
+
+# Android: Zwischenstände (fertige APK wird trotzdem mitgeliefert)
+android-app/build/
+
+# Lokaler Android-Signaturschlüssel (nie versionieren)
+android-app/debug.keystore
+
+# Tests/Logs/Betriebssystem/Editor
+.pytest_cache/
+*.log
+.DS_Store
+*.swp
