@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Dein persönlicher Sprachassistent auf dem Raspberry Pi.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pi Assistent">
+  <title>Pi Assistent</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Pi Assistent Startseite">
+        <span class="brand-mark"><img src="/static/icon-192.png" alt=""></span>
+        <span class="brand-copy"><strong>Pi Assistent</strong><span>Dein Zuhause. Deine Stimme.</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="connection"><i id="connection-dot" class="connection-dot"></i><span id="connection-label">Verbinde …</span></span>
+        <button class="icon-button" id="clear-btn" type="button" title="Gespräch zurücksetzen" aria-label="Gespräch zurücksetzen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8.3M3 3v5.3h5.3M12 7v5l3.2 1.9"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="chat-panel" aria-label="Gespräch">
+        <div class="chat-heading">
+          <div>
+            <p class="eyebrow">DEIN ASSISTENT</p>
+            <h1 id="app-name">Was kann ich für dich tun?</h1>
+            <p class="heading-sub">Frag einfach drauflos – per Text oder Sprache.</p>
+          </div>
+          <div class="date-chip"><span class="pulse"></span><span id="local-time">bereit für dich</span></div>
+        </div>
+
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb"><span>✳</span></div>
+          <h2>Hallo! Schön, dass du da bist.</h2>
+          <p>Ich helfe dir bei deinen Terminen, aktuellen Nachrichten und Alltagsfragen. Womit legen wir los?</p>
+          <div class="suggestions" aria-label="Beispielfragen">
+            <button class="suggestion" type="button" data-prompt="Was steht heute in meinem Kalender?">◷ <span>Was steht heute an?</span></button>
+            <button class="suggestion" type="button" data-prompt="Gib mir die neuesten Nachrichten aus Österreich.">⌁ <span>Was gibt es Neues?</span></button>
+            <button class="suggestion" type="button" data-prompt="Erzähl mir etwas Interessantes über Technik.">✳ <span>Frag mich etwas</span></button>
+          </div>
+        </div>
+
+        <div class="messages" id="chat" aria-live="polite" aria-relevant="additions text"></div>
+
+        <div class="composer-wrap">
+          <div class="composer" id="composer">
+            <textarea id="chat-input" rows="1" maxlength="4000" placeholder="Schreib deine Nachricht …" aria-label="Nachricht"></textarea>
+            <div class="composer-actions">
+              <button class="voice-button" id="talk-btn" type="button" aria-label="Halten zum Sprechen" title="Gedrückt halten und sprechen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/></svg>
+              </button>
+              <button class="send-button" id="send-btn" type="button" aria-label="Nachricht senden" title="Senden">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.7-7.1L3 10.2 21 3Z"/><path d="M10.1 13.9 15 9"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="composer-foot"><span id="composer-hint">Enter zum Senden · Shift + Enter für neue Zeile</span><label class="read-toggle"><input type="checkbox" id="autoread"><span class="switch"></span><span>Antwort vorlesen</span></label></div>
+        </div>
+      </section>
+
+      <aside class="side-column" aria-label="Assistenten-Status">
+        <section class="status-card">
+          <div class="card-heading"><div><p class="eyebrow">ÜBERSICHT</p><h2>Dein Assistent</h2></div><span class="sparkle" aria-hidden="true">✳</span></div>
+          <p class="status-intro">Dein Raspberry Pi ist dein persönlicher Begleiter – direkt in deinem Zuhause.</p>
+          <div class="status-list">
+            <div class="status-item"><span class="status-icon icon-brain">✳</span><span class="status-name">Sprachmodell</span><span id="pill-llm" class="status-value">prüfe …</span></div>
+            <div class="status-item"><span class="status-icon icon-mic">⌁</span><span class="status-name">Spracheingabe</span><span id="pill-stt" class="status-value">prüfe …</span></div>
+            <div class="status-item"><span class="status-icon icon-sound">♫</span><span class="status-name">Sprachausgabe</span><span id="pill-tts" class="status-value">prüfe …</span></div>
+            <div class="status-item"><span class="status-icon icon-button">●</span><span class="status-name">Tischknopf</span><span id="pill-button" class="status-value">prüfe …</span></div>
+          </div>
+        </section>
+
+        <section class="tools-card">
+          <div class="card-heading"><div><p class="eyebrow">DEINE WERKZEUGE</p><h2>Einfach verbunden</h2></div></div>
+          <div class="tool-grid">
+            <div class="tool-tile"><span class="tool-symbol calendar-symbol">◷</span><span><strong>Kalender</strong><small id="tool-calendar">Google Kalender</small></span></div>
+            <div class="tool-tile"><span class="tool-symbol news-symbol">⌁</span><span><strong>Nachrichten</strong><small>Österreich &amp; mehr</small></span></div>
+            <div class="tool-tile"><span class="tool-symbol notes-symbol">▤</span><span><strong>Notizen</strong><small id="tool-keep">Google Keep</small></span></div>
+            <div class="tool-tile"><span class="tool-symbol teams-symbol">◉</span><span><strong>Teams</strong><small id="tool-teams">Microsoft Teams</small></span></div>
+            <div class="tool-tile"><span class="tool-symbol weather-symbol">☼</span><span><strong>Wetter</strong><small>Open-Meteo · ohne Key</small></span></div>
+            <div class="tool-tile"><span class="tool-symbol wiki-symbol">W</span><span><strong>Wissen</strong><small>Wikipedia-Suche</small></span></div>
+          </div>
+        </section>
+
+        <section class="privacy-note">
+          <span class="privacy-icon">⌂</span><p><strong>Bei dir zuhause</strong><br>Der Assistent läuft auf deinem Pi. Sprachdienste können je nach Einrichtung Cloud-Anbieter nutzen.</p>
+        </section>
+      </aside>
+    </main>
+    <footer class="app-footer"><span>Mit Sorgfalt auf deinem Raspberry Pi betrieben</span><span id="state-label">Wird gestartet …</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
