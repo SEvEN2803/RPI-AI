@@ -25,12 +25,25 @@ python3 -m venv --system-site-packages venv
 echo "== 3/6 Piper (Sprachausgabe, lokal) =="
 ./venv/bin/pip install piper-tts || echo "Hinweis: piper-tts nicht installierbar – prüfe README (Alternativpaket piper1-gpl)"
 mkdir -p models
-if [ ! -f models/de_DE-thorsten-medium.onnx ]; then
-  echo "Lade deutsche Stimme herunter (rhasspy/piper-voices) …"
-  curl -L --fail -o models/de_DE-thorsten-medium.onnx \
-    "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de/thorsten/medium/de_DE-thorsten-medium.onnx"
-  curl -L --fail -o models/de_DE-thorsten-medium.onnx.json \
-    "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de/thorsten/medium/de_DE-thorsten-medium.onnx.json"
+PIPER_MODEL="models/de_DE-thorsten-medium.onnx"
+PIPER_CONFIG="${PIPER_MODEL}.json"
+if [ ! -s "$PIPER_MODEL" ] || [ ! -s "$PIPER_CONFIG" ]; then
+  echo "Lade deutsche Stimme herunter (Piper, Thorsten medium) …"
+  tmp_model="${PIPER_MODEL}.download"
+  tmp_config="${PIPER_CONFIG}.download"
+  rm -f "$tmp_model" "$tmp_config"
+  voice_url="https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium"
+  if curl --retry 3 --retry-delay 2 -L --fail -o "$tmp_model" \
+      "${voice_url}/de_DE-thorsten-medium.onnx" \
+      && curl --retry 3 --retry-delay 2 -L --fail -o "$tmp_config" \
+      "${voice_url}/de_DE-thorsten-medium.onnx.json"; then
+    mv "$tmp_model" "$PIPER_MODEL"
+    mv "$tmp_config" "$PIPER_CONFIG"
+  else
+    rm -f "$tmp_model" "$tmp_config"
+    echo "Piper-Stimme konnte nicht geladen werden. Prüfe die Internetverbindung und starte ./setup_pi.sh erneut."
+    exit 1
+  fi
 fi
 
 echo "== 4/6 Vosk (Offline-Transkription als Fallback, optional) =="
