@@ -11,6 +11,9 @@ gpiozero>=2.0
 google-api-python-client>=2.100
 google-auth-oauthlib>=1.1
 
+# WebUntis (inoffizielle JSON-RPC-Bibliothek; API-Zugang der Schule erforderlich)
+webuntis>=0.1.25
+
 # Google Keep (inoffiziell – Risiko siehe README)
 gkeepapi>=0.16
 

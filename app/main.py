@@ -102,6 +102,7 @@ def status():
             "calendar": Path(CFG["google_credentials_file"]).exists() and Path(CFG["google_token_file"]).exists(),
             "keep": bool(CFG["keep_email"] and CFG["keep_master_token"]),
             "teams": bool(CFG["azure_client_id"] and Path(CFG["teams_token_file"]).exists()),
+            "webuntis": bool(CFG["webuntis_server"] and CFG["webuntis_school"] and CFG["webuntis_username"] and CFG["webuntis_password"]),
         },
         "last_reply": pstat["last_reply"],
     }

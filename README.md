@@ -196,6 +196,25 @@ Diese Dienste benötigen eine Internetverbindung und erhalten die jeweilige Anfr
    ```
    Beide Dateien sind persönliche Zugangsdaten und gehören nicht ins GitHub-Repository.
 
+### WebUntis (optional, Stundenplan und Vertretungen)
+
+Für deine Schule lautet der WebUntis-Server `https://grg21oe.webuntis.com`, die Schulkennung `grg21oe`. Ergänze in der lokalen `.env`:
+
+```dotenv
+WEBUNTIS_SERVER=https://grg21oe.webuntis.com
+WEBUNTIS_SCHOOL=grg21oe
+WEBUNTIS_USERNAME=DEIN_DIREKTER_WEBUNTIS_BENUTZERNAME
+WEBUNTIS_PASSWORD=DEIN_DIREKTES_WEBUNTIS_PASSWORT
+```
+
+Setze `WEBUNTIS_USERNAME` und `WEBUNTIS_PASSWORD` nur dann, wenn du dich mit genau diesen Daten direkt bei WebUntis anmelden kannst. Bei Passwörtern mit `#` oder Leerzeichen den Wert in `.env` in Anführungszeichen setzen.
+
+Nutze nur ein **direktes WebUntis-Passwort**, falls dein Konto eines hat. Die Microsoft-Schaltfläche ist ein Single-Sign-on-Verfahren und wird von der einfachen JSON-RPC-Anmeldung nicht automatisch übernommen. Wenn das Passwort nur für Microsoft gilt oder die Schule den API-Zugriff abgeschaltet hat, kann der Login fehlschlagen. In dem Fall nicht versuchen, das Microsoft-Passwort in andere Felder einzutragen; wir müssten eine von der Schule zugelassene SSO-/API-Variante prüfen.
+
+Nach dem Einrichten den Dienst neu starten. Du kannst dann z. B. fragen „Was habe ich heute für Stunden?“, „Wie sieht mein Stundenplan morgen aus?“ oder „Welche Vertretungen gibt es?“. Die Integration ist **nur lesend** und nutzt die inoffizielle Bibliothek `webuntis`; Stundenplan- und Kontodaten werden an den WebUntis-Server deiner Schule gesendet. Zugangsdaten bleiben lokal in `.env` und werden nicht an das Sprachmodell weitergereicht.
+
+Falls WebUntis beim ersten Versuch ablehnt, prüfe den direkten WebUntis-Login im Browser und frage gegebenenfalls die Schule, ob sie den API-/JSON-RPC-Zugang aktiviert hat. Keine Passwörter oder Tokens in GitHub/Chat posten.
+
 ### Google Keep (optional, mit Vorsicht)
 
 Keep besitzt keine offizielle Privat-API. `gkeepapi` verwendet einen Master-Token mit weitreichendem Kontozugriff. Das kann jederzeit brechen und ist weniger sicher als eine offizielle Integration. Nur einrichten, wenn dir dieses Risiko bewusst ist; Details stehen in der [gkeepapi-Dokumentation](https://gkeepapi.readthedocs.io/). Zugangsdaten kommen in `.env` (`KEEP_EMAIL`, `KEEP_MASTER_TOKEN`), nicht in Git.
@@ -246,6 +265,8 @@ Die APK ist für privates Sideloading gedacht, nicht für den Play Store. Der Si
 | `WEB_USERNAME` / `WEB_PASSWORD` | optionaler Web-Login | leer (Login aus) |
 | `NEWS_FEEDS` | RSS-Feeds, kommasepariert | ORF, Der Standard |
 | `WEATHER_LOCATION` | Standardort für Wetter | leer |
+| `WEBUNTIS_SERVER` / `WEBUNTIS_SCHOOL` | WebUntis-Server und Schulkennung | GRG21 OE-Beispiel in `.env.example` |
+| `WEBUNTIS_USERNAME` / `WEBUNTIS_PASSWORD` | direkter WebUntis-Login (nicht Microsoft-SSO) | leer |
 | `ANSWER_STYLE` | `verbose` oder `short` | `verbose` |
 
 ## 8. Fehlerbehebung
@@ -259,6 +280,7 @@ Die APK ist für privates Sideloading gedacht, nicht für den Play Store. Der Si
 | GPIO-Taster nicht erkannt | Pi 4 prüfen, Taster an Pins 11/9, `BUTTON_ENABLED=true`, Logs prüfen; Setup installiert gpiozero/lgpio. |
 | Kein Ton | `PIPER`/`espeak-ng`-Status in der Web-App, Lautsprecher und Pi-Audioausgang prüfen. |
 | Google/Teams geht nicht | OAuth-Dateien/Berechtigungen und `credentials/` prüfen; Tokens nicht veröffentlichen. |
+| WebUntis lehnt Anmeldung ab | Direkten WebUntis-Login (nicht nur Microsoft-SSO) prüfen; API-Zugriff kann von der Schule gesperrt sein. |
 | RAM knapp | `free -h`; lokale Modelle sind optional und beanspruchen RAM/CPU. |
 
 ## 9. Projektstruktur

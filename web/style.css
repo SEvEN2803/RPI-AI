@@ -124,6 +124,7 @@ button { color: inherit; }
 .teams-symbol { color: #9ca6f4; background: rgba(156,166,244,.1); }
 .weather-symbol { color: #f4c77a; background: rgba(244,199,122,.1); }
 .wiki-symbol { color: #e4e1db; background: rgba(228,225,219,.1); font-size: 10px; font-weight: 700; }
+.untis-symbol { color: #a8b9ff; background: rgba(112,136,228,.13); }
 .tool-tile strong, .tool-tile small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tool-tile strong { font-size: 9px; font-weight: 600; }
 .tool-tile small { max-width: 100px; margin-top: 3px; color: var(--subtle); font-size: 8px; }

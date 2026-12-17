@@ -154,3 +154,4 @@ Nach dem ursprünglichen ZIP-Stand wurde das Projekt in die Repository-Wurzel en
 - Android-WebView um Runtime-Mikrofonberechtigung und Basic-Auth-Dialog ergänzt. Änderungen am Java-Code erfordern einen APK-Neubau; Web-UI-Änderungen werden direkt vom Pi ausgeliefert.
 - Tests für Audio-Trimmen und TTS-Textaufteilung ergänzt.
 - Neue Installationsanleitung: `README.md`.
+- Auf Wunsch WebUntis nur-lesend ergänzt: Stundenplan und Vertretungen per direkter WebUntis-Anmeldung; Microsoft-SSO ist nicht automatisch unterstützt. Die Schulkennung/der Host werden über `.env` konfiguriert; Zugangsdaten wurden nicht im Chat angefordert.
