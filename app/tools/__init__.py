@@ -24,6 +24,9 @@ def run_tool(name: str, args: dict) -> str:
         elif name == "wikipedia":
             from . import wikipedia_tool
             out = wikipedia_tool.run(args)
+        elif name == "webuntis":
+            from . import webuntis_tool
+            out = webuntis_tool.run(args)
         else:
             out = f"Unbekanntes Werkzeug: {name}"
     except Exception as e:

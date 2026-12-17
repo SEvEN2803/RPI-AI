@@ -80,6 +80,11 @@ CFG = {
     # --- Google Kalender ---
     "google_credentials_file": env("GOOGLE_CREDENTIALS_FILE", str(ROOT / "credentials" / "client_secret.json")),
     "google_token_file": env("GOOGLE_TOKEN_FILE", str(ROOT / "credentials" / "token.json")),
+    # --- WebUntis ---
+    "webuntis_server": env("WEBUNTIS_SERVER", ""),
+    "webuntis_school": env("WEBUNTIS_SCHOOL", ""),
+    "webuntis_username": env("WEBUNTIS_USERNAME", ""),
+    "webuntis_password": env("WEBUNTIS_PASSWORD", ""),
     # --- Google Keep (inoffiziell) ---
     "keep_email": env("KEEP_EMAIL", ""),
     "keep_master_token": env("KEEP_MASTER_TOKEN", ""),

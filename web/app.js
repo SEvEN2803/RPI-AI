@@ -59,10 +59,11 @@
       setStatus("pill-tts", tts, tts !== "–" ? "good" : "warning");
       const button = status.button || "–";
       setStatus("pill-button", button, status.button_available ? "good" : "warning");
-      const labels = { calendar: status.integrations?.calendar, keep: status.integrations?.keep, teams: status.integrations?.teams };
+      const labels = { calendar: status.integrations?.calendar, keep: status.integrations?.keep, teams: status.integrations?.teams, webuntis: status.integrations?.webuntis };
       if (labels.calendar !== undefined) $("tool-calendar").textContent = labels.calendar ? "Verbunden" : "Nicht eingerichtet";
       if (labels.keep !== undefined) $("tool-keep").textContent = labels.keep ? "Verbunden" : "Optional";
       if (labels.teams !== undefined) $("tool-teams").textContent = labels.teams ? "Verbunden" : "Optional";
+      if (labels.webuntis !== undefined) $("tool-webuntis").textContent = labels.webuntis ? "Konfiguriert" : "Optional · noch nicht eingerichtet";
       stateLabel.textContent = STATE_LABEL[status.state] || "Verbunden";
     } catch (_) {
       connectionDot.className = "connection-dot offline";
